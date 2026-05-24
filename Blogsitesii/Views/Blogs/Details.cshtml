@@ -1,0 +1,88 @@
+﻿@using BlogV1.Models
+@model Blogs
+
+<div class="details-wrapper">
+
+    <article class="details-card">
+        <div class="details-header">
+            <span class="details-badge">Blog Detayı</span>
+            <h1>@Model.Name</h1>
+
+            <div class="details-meta">
+                <span>@Model.PublishDate.ToString("dd MMMM yyyy")</span>
+                <span>@Model.Tags</span>
+                <span>@Model.CommentCount Yorum</span>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <div class="details-image-wrapper">
+                <img src="@Model.ImageUrl" alt="@Model.Name" class="details-image" />
+            </div>
+        }
+
+        <div class="details-content">
+            <p>@Model.Description</p>
+        </div>
+    </article>
+
+    <section class="comments-card">
+        <div class="section-title-row">
+            <h2>Yorumlar</h2>
+            <span class="section-count">@Model.CommentCount adet</span>
+        </div>
+
+        @if (ViewBag.Comments != null)
+        {
+            @foreach (var item in ViewBag.Comments)
+            {
+                <div class="comment-box">
+                    <div class="comment-avatar">
+                        @item.Name.ToString().Substring(0, 1).ToUpper()
+                    </div>
+
+                    <div class="comment-body">
+                        <div class="comment-top">
+                            <strong>@item.Name</strong>
+                            <span>@item.PublishDate.ToString("dd MMM yyyy")</span>
+                        </div>
+
+                        <p>@item.Message</p>
+                    </div>
+                </div>
+            }
+        }
+    </section>
+
+    <section class="comment-form-card">
+        <div class="section-title-row">
+            <h2>Yorum Yap</h2>
+            <span class="section-count">Görüşünü paylaş</span>
+        </div>
+
+        <form action="/Blogs/CreateComment" method="post" class="modern-comment-form">
+            <input id="blogid" name="blogId" type="hidden" value="@Model.Id" />
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">İsim</label>
+                    <input id="name" name="name" type="text" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E posta</label>
+                    <input id="email" name="email" type="email" required />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Mesajın</label>
+                <textarea id="message" name="message" rows="7"></textarea>
+            </div>
+
+            <button type="submit" class="send-btn">Yorumu Gönder</button>
+        </form>
+    </section>
+
+</div>

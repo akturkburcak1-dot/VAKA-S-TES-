@@ -1,0 +1,47 @@
+﻿@using BlogV1.Models
+@model List<Blogs>
+
+<div class="blog-grid">
+
+    @foreach (var item in Model)
+    {
+        <div class="blog-card">
+
+            <div class="blog-img-wrapper">
+                <img src="@item.ImageUrl" alt="@item.Name" />
+            </div>
+
+            <div class="blog-content">
+
+                <h2>@item.Name</h2>
+
+                <div class="blog-meta">
+                    <span>@item.PublishDate.ToString("dd MMM yyyy")</span>
+                    <span>@item.Tags</span>
+                </div>
+
+                @{
+                    string description = item.Description;
+                    string newdescription = description.Length > 150
+                    ? description.Substring(0, 150) + "..."
+                    : description;
+                }
+
+                <p>@newdescription</p>
+
+                <div class="blog-footer">
+                    <a href="/Blogs/Details?id=@item.Id" class="read-btn">
+                        Devamını Oku
+                    </a>
+
+                    <div class="blog-stats">
+                        <span>💬 @item.CommentCount</span>
+                        <span>👁 @item.ViewCount</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }
+
+</div>

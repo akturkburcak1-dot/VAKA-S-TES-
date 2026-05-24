@@ -1,0 +1,70 @@
+﻿@using BlogV1.Models
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@model List<Comment>
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Tanık İfadeleri</h1>
+
+    <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+        <i class="fas fa-file-alt fa-sm text-white-50"></i> Rapor Oluştur
+    </a>
+</div>
+
+@if (Model.Count != 0)
+{
+    @foreach (var item in Model)
+    {
+        <div class="card shadow mb-4">
+
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="fas fa-user-secret mr-2"></i>@item.Name
+                </h6>
+
+                <div class="dropdown no-arrow">
+                    <a class="dropdown-toggle" href="#" role="button"
+                       data-toggle="dropdown">
+                        <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                    </a>
+
+                    <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in">
+                        <div class="dropdown-header">İfade İşlemleri:</div>
+
+                        <a class="dropdown-item" href="/Blog/Details?id=@item.BlogId">
+                            Dosyaya Git
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <a class="dropdown-item text-danger" href="/Admin/DeleteComment?id=@item.Id">
+                            İfadeyi Sil
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body">
+
+                <p class="mb-0">
+                    <strong>İfade:</strong><br />
+                    @item.Message
+                </p>
+
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="card mb-4 py-3 border-left-primary">
+        <div class="card-body">
+            Henüz tanık ifadesi bulunmuyor.
+            <a href="/Admin/Blogs" class="font-weight-bold text-primary" style="text-decoration: underline;">
+                Dosyalara göz at
+            </a>
+        </div>
+    </div>
+}

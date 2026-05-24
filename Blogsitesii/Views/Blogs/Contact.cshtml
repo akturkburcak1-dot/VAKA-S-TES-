@@ -1,0 +1,60 @@
+﻿<div class="contact-wrapper">
+
+    <div class="contact-intro-card">
+        <h1>İletişim</h1>
+        <p class="contact-lead">
+            Bir dava önerin, düzeltme talebin veya paylaşmak istediğin bir bilgi varsa bizimle iletişime geçebilirsin.
+        </p>
+        <p>
+            KARANLIK DOSYALAR arşivine katkı sağlamak, içerik önerisi göndermek veya mevcut dosyalar hakkında görüş bildirmek için aşağıdaki formu kullanabilirsin.
+        </p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-info-card">
+            <h3>İletişim Bilgileri</h3>
+
+            <div class="info-item">
+                <span class="info-title">E posta</span>
+                <p>info@karanlikdosyalar.com</p>
+            </div>
+
+            <div class="info-item">
+                <span class="info-title">Telefon</span>
+                <p>+90 555 123 45 67</p>
+            </div>
+
+            <div class="info-item">
+                <span class="info-title">Adres</span>
+                <p>Kastamonu Taşköprü MYO Bilgisayar Programcılığı</p>
+            </div>
+        </div>
+
+        <div class="contact-form-card">
+            <h3>Dosyaya Not Bırak</h3>
+
+            <form action="/Blogs/CreateContact" method="post" class="modern-contact-form">
+
+                <div class="form-group">
+                    <label for="name">Ad Soyad</label>
+                    <input id="name" name="name" type="text" placeholder="Adını yaz" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E posta</label>
+                    <input id="email" name="email" type="email" placeholder="E posta adresin" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Mesaj / Dosya Notu</label>
+                    <textarea id="message" name="message" rows="7" placeholder="Önerini, görüşünü veya dava notunu yaz..."></textarea>
+                </div>
+
+                <button type="submit" class="send-btn">Notu Gönder</button>
+            </form>
+        </div>
+
+    </div>
+
+</div>

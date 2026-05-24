@@ -1,0 +1,64 @@
+﻿@using BlogV1.Models
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@model List<Blogs>
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Vaka Dosyaları</h1>
+
+    <a href="/Admin/CreateBlog" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+        <i class="fas fa-folder-plus fa-sm text-white-50"></i> Yeni Vaka Dosyası
+    </a>
+</div>
+
+@if (Model.Count != 0)
+{
+    @foreach (var item in Model)
+    {
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="fas fa-folder-open mr-2"></i>@item.Name
+                </h6>
+
+                <div class="dropdown no-arrow">
+                    <a class="dropdown-toggle" href="#" role="button"
+                       data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                    </a>
+
+                    <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in">
+                        <div class="dropdown-header">Dosya İşlemleri:</div>
+                        <a class="dropdown-item" href="/Admin/EditBlog?id=@item.Id">Dosyayı Düzenle</a>
+                        <a class="dropdown-item" href="/Admin/Togglestatus?id=@item.Id">Yayın Durumu</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="/Admin/DeleteBlog?id=@item.Id">Dosyayı Sil</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                @{
+                    string description = item.Description ?? "";
+                    string newdescription = description.Length > 200 ? description.Substring(0, 200) + "..." : description;
+                }
+
+                <p class="mb-0">
+                    @newdescription
+                </p>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="card mb-4 py-3 border-left-primary">
+        <div class="card-body">
+            Henüz vaka dosyası eklenmemiş.
+            <a href="/Admin/CreateBlog" class="font-weight-bold text-primary" style="text-decoration: underline;">
+                İlk vaka dosyasını oluştur
+            </a>
+        </div>
+    </div>
+}

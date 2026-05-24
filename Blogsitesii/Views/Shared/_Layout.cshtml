@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KRİM-TR</title>
+    <link rel="stylesheet" href="/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/custom.css" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <header class="site-header">
+        <div class="container header-row">
+            <a href="/blogs/index" class="site-logo">
+                <img src="/images/crime-logo.png" class="logo-img" alt="Karanlık Dosyalar Logo" />
+                <div class="logo-text">
+                    <strong>KRİM-TR</strong>
+                    <small>Crime Scene Archive</small>
+                </div>
+            </a>
+
+            <nav class="site-nav">
+                <a href="/blogs/index">Ana Sayfa</a>
+                <a href="/blogs/support">Destek</a>
+                <a href="/blogs/about">Hakkımızda</a>
+                <a href="/blogs/contact">İletişim</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="video-banner">
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <span class="hero-badge">CRIME SCENE</span>
+                <h1>Karanlık vakaların izini sür</h1>
+                <p>Çözülmüş ve gizemini koruyan olaylar, dava notları ve arşivlenmiş suç dosyaları burada inceleniyor.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-section">
+        <div class="container content-layout">
+            <section class="content-column">
+                @RenderBody()
+            </section>
+
+            <aside class="sidebar-column">
+                <div class="sidebar-card">
+                    <h3>Dosya Ara</h3>
+                    <input type="text" class="search-input" placeholder="Bir dava, şehir veya yıl ara..." />
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Arşiv Menüsü</h3>
+                    <ul class="sidebar-menu">
+                        <li><a href="/blogs/index">Ana Sayfa</a></li>
+                        <li><a href="/blogs/support">Destek</a></li>
+                        <li><a href="/blogs/about">Hakkımızda</a></li>
+                        <li><a href="/blogs/contact">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Dosya Kategorileri</h3>
+                    <div class="tag-group">
+                        <a href="#">Çözülmüş Davalar</a>
+                        <a href="#">Soğuk Dosyalar</a>
+                        <a href="#">Kayıp Kişiler</a>
+                        <a href="#">Şüpheli Olaylar</a>
+                        <a href="#">Adli Notlar</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <p>© 2025 KARANLIK DOSYALAR</p>
+            <p>Crime Scene Archive Project</p>
+        </div>
+    </footer>
+
+</body>
+</html>

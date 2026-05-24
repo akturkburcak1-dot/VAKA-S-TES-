@@ -1,0 +1,40 @@
+﻿@using BlogV1.Models
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@model List<Contact>
+
+<h1 class="h3 mb-4 text-gray-800">Gelen İhbarlar</h1>
+
+@if (Model != null && Model.Count != 0)
+{
+    foreach (var item in Model)
+    {
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    @item.Name
+                </h6>
+            </div>
+
+            <div class="card-body">
+                <p><strong>E-posta:</strong> @item.Email</p>
+                <p><strong>İhbar:</strong> @item.Message</p>
+                <p><strong>Durum:</strong> @item.Status</p>
+                <p><strong>Tarih:</strong> @item.CreateAt</p>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">İhbar Kayıtları</h6>
+        </div>
+
+        <div class="card-body">
+            Henüz gelen ihbar kaydı bulunmuyor.
+        </div>
+    </div>
+}
